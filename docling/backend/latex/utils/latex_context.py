@@ -26,6 +26,10 @@ def _build_context_db() -> Any:
     db.add_context_category(
         "docling-tables",
         environments=[EnvironmentSpec("longtable", "[{")],
+        macros=[
+            MacroSpec("multicolumn", "{{{"),
+            MacroSpec("multirow", "[{[{[{"),
+        ],
         prepend=True,
     )
     db.add_context_category(
@@ -62,6 +66,13 @@ def _build_context_db() -> Any:
     db.add_context_category(
         "docling-tabularnewline",
         macros=[MacroSpec("tabularnewline", "*[")],
+        prepend=True,
+    )
+    # pylatexenc does not know \index[name]{entry}, so the entry would stay in the
+    # body and be read as text. An index entry is not printed where it is written.
+    db.add_context_category(
+        "docling-index",
+        macros=[MacroSpec("index", "[{")],
         prepend=True,
     )
     return db
